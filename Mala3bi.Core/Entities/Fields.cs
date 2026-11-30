@@ -26,7 +26,7 @@ namespace Mala3bi.Core.Entities
 
 
         public FieldSurface Surface { get; set; }
-        public int PlayerPerSide { get; set; }
+        public int PlayersPerSide { get; set; }
         public List<string> Facilities { get; set; } = new();
 
 
@@ -37,7 +37,7 @@ namespace Mala3bi.Core.Entities
 
 
         public TimeOnly OpeningTime { get; set; }
-        public TimeOnly CloseingTime { get; set; }
+        public TimeOnly ClosingTime { get; set; }
         public int SlotMinutes { get; set; } = 90;
 
 
