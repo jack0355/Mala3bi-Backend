@@ -43,12 +43,12 @@ namespace Mala3bi.Infrastructure.Migrations
                     Address = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
                     Description = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
                     Surface = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
-                    PlayerPerSide = table.Column<int>(type: "integer", nullable: false),
+                    PlayersPerSide = table.Column<int>(type: "integer", nullable: false),
                     Facilities = table.Column<List<string>>(type: "text[]", nullable: false),
                     PricePerSlot = table.Column<decimal>(type: "numeric(12,2)", precision: 12, scale: 2, nullable: false),
                     Currency = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
                     OpeningTime = table.Column<TimeOnly>(type: "time without time zone", nullable: false),
-                    CloseingTime = table.Column<TimeOnly>(type: "time without time zone", nullable: false),
+                    ClosingTime = table.Column<TimeOnly>(type: "time without time zone", nullable: false),
                     SlotMinutes = table.Column<int>(type: "integer", nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false)
                 },
@@ -141,7 +141,6 @@ namespace Mala3bi.Infrastructure.Migrations
                 column: "GoogleSubject",
                 unique: true);
 
-
             migrationBuilder.Sql("""
     ALTER TABLE "Bookings"
     ADD CONSTRAINT ck_bookings_end_after_start
@@ -156,7 +155,6 @@ namespace Mala3bi.Infrastructure.Migrations
         tstzrange("StartUtc", "EndUtc") WITH &&
     ) WHERE ("Status" = 'Confirmed');
     """);
-
         }
 
         /// <inheritdoc />
@@ -173,8 +171,6 @@ namespace Mala3bi.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "Users");
-
-
 
             migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ex_bookings_no_overlap;""");
             migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ck_bookings_end_after_start;""");

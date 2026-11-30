@@ -13,7 +13,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Mala3bi.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261130111730_InitialCreate")]
+    [Migration("20261130121115_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -113,7 +113,7 @@ namespace Mala3bi.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
-                    b.Property<TimeOnly>("CloseingTime")
+                    b.Property<TimeOnly>("ClosingTime")
                         .HasColumnType("time without time zone");
 
                     b.Property<string>("Currency")
@@ -143,7 +143,7 @@ namespace Mala3bi.Infrastructure.Migrations
                     b.Property<Guid>("OwnerId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("PlayerPerSide")
+                    b.Property<int>("PlayersPerSide")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("PricePerSlot")

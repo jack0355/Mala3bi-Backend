@@ -110,7 +110,7 @@ namespace Mala3bi.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
-                    b.Property<TimeOnly>("CloseingTime")
+                    b.Property<TimeOnly>("ClosingTime")
                         .HasColumnType("time without time zone");
 
                     b.Property<string>("Currency")
@@ -140,7 +140,7 @@ namespace Mala3bi.Infrastructure.Migrations
                     b.Property<Guid>("OwnerId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("PlayerPerSide")
+                    b.Property<int>("PlayersPerSide")
                         .HasColumnType("integer");
 
                     b.Property<decimal>("PricePerSlot")
