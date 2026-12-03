@@ -23,8 +23,4 @@
     <ProjectReference Include="..\Mala3bi.Infrastructure\Mala3bi.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>
