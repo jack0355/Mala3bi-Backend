@@ -4,7 +4,6 @@ using System.Text;
 using Mala3bi.Core.DTOs;
 using Mala3bi.Core.Entities;
 using Mala3bi.Core.Interfaces;
-using Mala3bi.Infrastructure.Auth;
 using Mala3bi.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -12,7 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
 
-namespace Mala3bi.Infrastructure.Services
+namespace Mala3bi.Infrastructure.Auth
 {
     public class AuthService : IAuthService
     {
