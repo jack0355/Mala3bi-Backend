@@ -20,11 +20,11 @@ namespace Mala3bi.Infrastructure.Auth
         private readonly JwtSettings _jwt;
         private readonly TimeProvider _clock;
 
-        public AuthService(AppDbContext db, IGoogleTokenVerifier google, JwtSettings jwt, TimeProvider clock)
+        public AuthService(AppDbContext db, IGoogleTokenVerifier google, IOptions<JwtSettings> jwt, TimeProvider clock)
         {
             _db = db;
             _google = google;
-            _jwt = jwt;
+            _jwt = jwt.Value;
             _clock = clock;
         }
 
@@ -40,7 +40,7 @@ namespace Mala3bi.Infrastructure.Auth
 
             return new AuthResponseDto(token, ExpiresAtUtc, ToDto(user));
         }
-        public async Task<UserDto?>GetUserAsync(Guid userId ,CancellationToken ct)
+        public async Task<UserDto?> GetUserAsync(Guid userId, CancellationToken ct)
         {
             var user = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId, ct);
             return user is null ? null : ToDto(user);
