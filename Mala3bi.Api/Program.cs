@@ -50,6 +50,9 @@ builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"))
 builder.Services.Configure<GoogleSettings>(builder.Configuration.GetSection("Google"));
 builder.Services.AddScoped<IGoogleTokenVerifier, GoogleTokenVerifier>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddSingleton<BookingPolicy>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+
 
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSettings>()!;
 if (string.IsNullOrEmpty(jwt.Key) || jwt.Key.Length < 32)
