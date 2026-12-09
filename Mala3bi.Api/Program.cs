@@ -54,6 +54,17 @@ builder.Services.AddSingleton<BookingPolicy>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 
 
+
+builder.Services.AddScoped<IGoogleTokenVerifier, GoogleTokenVerifier>();
+var devLogin = builder.Environment.IsDevelopment()
+    && builder.Configuration.GetValue<bool>("DevLogin:Enabled");
+
+if (devLogin)
+    builder.Services.AddScoped<IGoogleTokenVerifier, Mala3bi.Api.Dev.DevGoogleTokenVerifier>();
+else
+    builder.Services.AddScoped<IGoogleTokenVerifier, GoogleTokenVerifier>();
+
+
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSettings>()!;
 if (string.IsNullOrEmpty(jwt.Key) || jwt.Key.Length < 32)
     throw new InvalidOperationException("Jwt:Key must be set and at least 32 characters.");
@@ -91,6 +102,15 @@ builder.Services.AddScoped<IFieldService, FieldService>();
 
 var app = builder.Build();
 
+
+if (devLogin)
+    app.Logger.LogWarning("DEV LOGIN IS ON: fake Google tokens are accepted. Never run like this in production.");
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DbSeeder.SeedAsync(db);
+}
 
 
 // Configure the HTTP request pipeline.

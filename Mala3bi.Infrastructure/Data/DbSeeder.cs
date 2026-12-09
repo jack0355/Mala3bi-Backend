@@ -4,10 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Mala3bi.Infrastructure.Data
 {
-    public class DbSeeder
+    public static  class DbSeeder
     {
 
-        public async Task SeedAsync(AppDbContext db)
+        public static async Task SeedAsync(AppDbContext db)
         {
             if (await db.Fields.AnyAsync())
                 return;
