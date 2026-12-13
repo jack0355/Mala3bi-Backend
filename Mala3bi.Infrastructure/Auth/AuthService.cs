@@ -100,7 +100,7 @@ namespace Mala3bi.Infrastructure.Auth
         private (string Token, DateTime ExpiresAtUtc) CreateToken(User user)
         {
             var now = _clock.GetUtcNow().UtcDateTime;
-            var expires = now.AddDays(_jwt.ExpiryDats);
+            var expires = now.AddDays(_jwt.ExpiryDays);
 
             var claims = new[]
             {
