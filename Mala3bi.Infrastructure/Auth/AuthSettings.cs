@@ -7,7 +7,7 @@ namespace Mala3bi.Infrastructure.Auth
         public string Issuer { get; set; } = string.Empty;
         public string Audience { get; set; } = string.Empty;
         public string Key { get; set; } = string.Empty;
-        public int ExpiryDats { get; set; } = 7;
+        public int ExpiryDays { get; set; } = 7;
     }
 
 
