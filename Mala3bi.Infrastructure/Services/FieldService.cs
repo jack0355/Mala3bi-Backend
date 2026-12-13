@@ -91,7 +91,7 @@ namespace Mala3bi.Infrastructure.Services
                     .Where(b => FieldIds.Contains(b.FieldId)
                     && b.Status == BookingStatus.Confirmed
                     && b.StartUtc < windowEnd
-                    && b.EndUtc < windowStart)
+                    && b.EndUtc > windowStart)
                     .Select(b => new { b.FieldId, b.StartUtc, b.EndUtc })
                     .ToListAsync(ct);
 
