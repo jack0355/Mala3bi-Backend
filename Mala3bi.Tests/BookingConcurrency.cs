@@ -23,13 +23,6 @@ namespace Mala3bi.Tests
             _fixture = fixture;
         }
 
-        private sealed class FixedClock : TimeProvider
-        {
-            private readonly DateTimeOffset _now;
-            public FixedClock(DateTimeOffset now) => _now = now;
-            public override DateTimeOffset GetUtcNow() => _now;
-        }
-
         private static DateTimeOffset Slot(int hour, int minute) =>
             new(new DateTime(2026, 12, 10, hour, minute, 0, DateTimeKind.Utc));
 
