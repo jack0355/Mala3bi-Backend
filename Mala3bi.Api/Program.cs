@@ -55,7 +55,6 @@ builder.Services.AddScoped<IBookingService, BookingService>();
 
 
 
-builder.Services.AddScoped<IGoogleTokenVerifier, GoogleTokenVerifier>();
 var devLogin = builder.Environment.IsDevelopment()
     && builder.Configuration.GetValue<bool>("DevLogin:Enabled");
 
@@ -109,18 +108,23 @@ if (devLogin)
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await DbSeeder.SeedAsync(db);
+    await db.Database.MigrateAsync();
+
+    if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Seed:Enabled"))
+        await DbSeeder.SeedAsync(db);
 }
 
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
 

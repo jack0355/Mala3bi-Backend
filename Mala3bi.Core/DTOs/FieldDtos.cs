@@ -5,7 +5,7 @@
     public record SlotDto(DateTime StartUtc, DateTime EndUtc, string StartLocal, string EndLocal);
 
     public record FieldSummaryDto(
-        Guid Id, string name, string Area, string Surface, int PlayersPerSide, decimal PricePerSlot,
+        Guid Id, string Name, string Area, string Surface, int PlayersPerSide, decimal PricePerSlot,
         string Currency, string? MainPhotoUrl, List<SlotDto> NextFreeSlots);
 
     public record FieldDetailsDto(

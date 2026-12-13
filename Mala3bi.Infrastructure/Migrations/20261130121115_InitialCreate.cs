@@ -160,6 +160,10 @@ namespace Mala3bi.Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ex_bookings_no_overlap;""");
+            migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ck_bookings_end_after_start;""");
+
+
             migrationBuilder.DropTable(
                 name: "Bookings");
 
@@ -172,8 +176,7 @@ namespace Mala3bi.Infrastructure.Migrations
             migrationBuilder.DropTable(
                 name: "Users");
 
-            migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ex_bookings_no_overlap;""");
-            migrationBuilder.Sql("""ALTER TABLE "Bookings" DROP CONSTRAINT ck_bookings_end_after_start;""");
+
         }
     }
 }
