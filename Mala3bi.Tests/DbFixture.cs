@@ -6,6 +6,11 @@ namespace Mala3bi.Tests;
 public class DbFixture : IAsyncLifetime
 {
     private string _connectionString = string.Empty;
+    private static readonly SemaphoreSlim Gate = new(1, 1);
+    private static bool _migrated;
+
+
+
 
 
     public async Task InitializeAsync()
@@ -19,11 +24,29 @@ public class DbFixture : IAsyncLifetime
             ?? throw new InvalidOperationException(
                  "MALA3BI_TEST_DB is not set. Put it in the Tests project's User Secrets");
 
-        await using var db = CreateContext();
-        await db.Database.MigrateAsync();
+        await MigrateOnce(_connectionString);
     }
 
+
+
+
     public Task DisposeAsync() => Task.CompletedTask;
+
+    private async Task MigrateOnce(string cs)
+    {
+        await Gate.WaitAsync();
+        try
+        {
+            if (_migrated) return;
+            await using var db = CreateContext();
+            await db.Database.MigrateAsync();
+            _migrated = true;
+        }
+        finally { Gate.Release(); }
+    }
+
+
+
 
     public AppDbContext CreateContext()
     {
@@ -33,7 +56,5 @@ public class DbFixture : IAsyncLifetime
         return new AppDbContext(options);
 
     }
-
-    public Task DispostAsync() => Task.CompletedTask;
 }
 
